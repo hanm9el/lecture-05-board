@@ -1,6 +1,27 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
-import type { Post } from "./Home.tsx";
+import { Link, useParams } from "react-router";
+import { Container, type Post } from "./Home.tsx";
+import styled from "styled-components";
+
+const BackButton =styled(Link)`
+    text-decoration: none;
+    color: #444;
+    margin-bottom: 20px;
+    display: inline-block;
+    
+    &:hover {
+        color: #0077ff;
+    }
+`;
+
+const Title = styled.h2`
+    margin-bottom: 16px;
+`;
+
+const Body = styled.p`
+    line-height: 1.5;
+    color: #555;
+`;
 
 function Detail() {
     // 1. state 를 무엇을 잡아서 해야하는가?
@@ -10,7 +31,6 @@ function Detail() {
     //    그렇기 때문에 초기값도 4개의 프로퍼티를 만족해야 해짐 -> 타입을 만족시켜 주면 됨
     // 2. state의 타입을 Post | null 로 두가지가 가능하도록 만드는 방법
     const [post, setPost] = useState<Post | null>(null);
-
 
     // react-router가 App에서 라우팅 처리를 할 때 주소를 확인하여
     // 우리가 /detail/뭐뭐뭐 라고 들어올때의 뭐뭐뭐 를
@@ -33,7 +53,20 @@ function Detail() {
 
     // 4. 화면을 출력해줘야함
 
-    return <>Detail</>;
+    if (loading) {
+        return <Container>Loading...</Container>;
+    }
+    if (!post) {
+        return <Container>Not Found</Container>;
+    }
+
+    return (
+        <Container>
+            <BackButton to={"/"}>&larr; 목록으로</BackButton>
+            <Title>{post.title}</Title>
+            <Body>{post.body}</Body>
+        </Container>
+    );
 }
 
 export default Detail;
